@@ -1,0 +1,30 @@
+# A dictionary is a data structure used to store data values in key-value pairs.
+# Values in a dictionary can be of any data type
+# Keys must be strings
+# A dictionary is an ordered collection (as from version 3.17) which is changeable/mutable
+# keys must be unique. Duplicate keys will overwrite the previous value.
+from pprint import pprint
+
+student_a = {
+    "first_name" : "Gospel",
+    "last_name" : "Ibekwe",
+    "age": 20,
+    "height": 1.65,
+    "gender": "Male",
+    "registered": True,
+    "skills": [],
+}
+
+# Create dictionary using dict() constructor
+student_b = dict(
+    first_name = "Gospel",
+    last_name = "Ibekwe",
+    age = 20,
+    height = 1.65,
+    gender = "Male",
+)
+
+print("="*50)
+pprint(student_a)
+print("="*50)
+pprint(student_b)
