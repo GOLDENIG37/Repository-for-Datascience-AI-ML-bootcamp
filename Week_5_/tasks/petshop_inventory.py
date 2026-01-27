@@ -25,9 +25,15 @@ def get_category(stock_categories):
     return category
 
 def get_sub_category(stock_sub_categories):
-    # Ask the user to select from the available sub-categories in our inventory stock
-    # TODO: Take-home. Introduce validation just like the `get_category()` function
-    return input(f"\nSelect from the available sub-categories ({", ".join(stock_sub_categories)}): ")
+    # Ask the user to select from available sub-categories
+    sub_category = input(f"\nSelect from the available sub-categories ({', '.join(stock_sub_categories)}): ")
+
+    # TODO: Validation: keep asking until the user enters a valid sub-category
+    while sub_category not in stock_sub_categories:
+        print("\nInvalid sub-category.")
+        sub_category = input(f"Choose from the options: {', '.join(stock_sub_categories)}: ")
+
+    return sub_category
 
 def get_selected_product(stock_products):
     # Ask the user to select the product they want buy from our inventory stock
