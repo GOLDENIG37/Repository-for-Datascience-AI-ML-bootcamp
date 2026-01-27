@@ -32,7 +32,6 @@ print("="*60)
 # Request as much information from the user in order to know what product is to be sold.
 # Print out your inventory after each sale.
 category = input(f"\nEnter the category ({", ".join(stock_categories)}): ")
-
 # Validate the category entered by the user. If not valid, display the input again
 while not (category in stock_categories):
     print("")

@@ -1,3 +1,5 @@
+from pprint import pprint
+
 dataset = {
     "countries": {
         "Nigeria": {
@@ -100,9 +102,136 @@ dataset = {
     }
 }
 
+# Task 1
+# Find the country with the highest number of active cases
 
-#Task 1
-#Find the country with the highest cases 
+highest_active_cases = 0
+country_name = None
 
 for country, data in dataset["countries"].items():
-    
+    if data["active_cases"] > highest_active_cases:
+        highest_active_cases = data["active_cases"]
+        country_name = country
+
+print(f"\nThe country with the highest active COVID-19 cases is {country} with {highest_active_cases:,} cases.")
+
+
+# Task 2
+#  Calculate the ratio of active cases to population for each country
+
+active_cases_ratio = {}
+
+for country, data in dataset["countries"].items():
+    active_cases = data["active_cases"]
+    population = data["population"]
+
+    country_case_ratio = (active_cases / population) * 100
+
+    active_cases_ratio[country] = round(country_case_ratio, 2)
+
+
+print("\n***************************** RATIO OF ACTIVE CASES TO POPULATION *****************************")
+pprint(active_cases_ratio)
+
+# Task 3
+#  Find the country with the highest recovery rate (recoveries/total_cases)
+
+# DRY Principle
+# Do not Repeat Yourself
+
+highest_recovery_rate = 0
+country_with_highest_recovery = None
+
+country_recovery_rate = {}
+
+for country, data in dataset["countries"].items():
+    recovery_rate = data["recoveries"] / data["total_cases"]
+
+    country_recovery_rate[country] = f"{recovery_rate:.2f}"
+
+    if recovery_rate > highest_recovery_rate:
+        highest_recovery_rate = recovery_rate
+        country_with_highest_recovery = country
+
+
+highest_recovery_rate = highest_recovery_rate * 100
+
+print(f"\nCountry with highest recovery rate: {country_with_highest_recovery} with {highest_recovery_rate:.2f}%")
+
+print("")
+print(country_recovery_rate)
+
+
+
+#  Task 9
+#  Calculate what percentage of global active cases each country represents. Represent the result as a dictionary.
+
+percentages = {}
+
+for country, data in dataset["countries"].items():
+    percentage_active_cases = (data["active_cases"] / dataset["global"]["active_cases"]) * 100
+    percentages[country] = f"{round(percentage_active_cases, 2)}%"
+
+print("\nPercentage of global active cases for each country")
+pprint(percentages)
+
+# Task 4
+# Calculate active cases as a percentage of population for each country
+
+active_percentage = {}
+
+for country, data in dataset["countries"].items():
+    percentage = (data["active_cases"] / data["population"]) * 100
+    active_percentage[country] = round(percentage, 2)
+
+pprint(active_percentage)
+
+
+# Task 5
+# Generate a new dictionary showing which countries have more than 20,000 active cases
+
+countries_over_20000 = {}
+
+for country, data in dataset["countries"].items():
+    if data["active_cases"] > 20000:
+        countries_over_20000[country] = data["active_cases"]
+
+pprint(countries_over_20000)
+
+
+# Task 6
+# Calculate the total number of active cases across all countries
+
+total_active_cases = 0
+
+for data in dataset["countries"].values():
+    total_active_cases += data["active_cases"]
+
+print(total_active_cases)
+
+
+# Task 7
+# Add a new key called "cases_per_million" to each country based on total_cases
+
+for country, data in dataset["countries"].items():
+    cases_per_million = (data["total_cases"] / data["population"]) * 1_000_000
+    data["cases_per_million"] = round(cases_per_million, 2)
+
+pprint(dataset["countries"])
+
+
+# Task 8
+# Using user input, update the active cases for a specific country and recalculate the global total
+
+country_name = input("Enter the country name to update: ")
+new_active_cases = int(input("Enter the new number of active cases: "))
+
+if country_name in dataset["countries"]:
+    dataset["countries"][country_name]["active_cases"] = new_active_cases
+
+new_global_active = 0
+
+for data in dataset["countries"].values():
+    new_global_active += data["active_cases"]
+
+print(new_global_active)

@@ -1,4 +1,4 @@
-file_path = "../files/registrations.txt"
+file_path = "././files/registrations.txt"
 
 full_name = input("Enter your full name: ")
 class_level = input("Enter your class level (SS1, SS2, SS3): ")

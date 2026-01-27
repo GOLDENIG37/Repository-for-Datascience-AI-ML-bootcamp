@@ -1,0 +1,5 @@
+Chris Idakwo | 18 | SS2
+Samuel Ajagun | 17 | SS1
+Doyinsola Simbiat | 17 |
+ SS2Golden | 15 | SS3
+& C:/Users/user/AppData/Local/Programs/Python/Python314/python.exe c:/Users/user/Desktop/Source/Week_5_/tasks/petshop_inventory_task1.py | clear | & C:/Users/user/AppData/Local/Programs/Python/Python314/python.exe c:/Users/user/Desktop/Source/Week_5_/tasks/petshop_inventory_task1.py
